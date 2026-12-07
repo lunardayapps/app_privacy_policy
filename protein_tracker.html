@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Privacy Policy - Protein Tracker</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 40px 20px;
+            background-color: #f9f9f9;
+        }
+        .container {
+            background: white;
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+        h1 { color: #1a1a1a; border-bottom: 2px solid #eee; padding-bottom: 10px; }
+        h2 { color: #2c3e50; margin-top: 30px; }
+        p { margin-bottom: 15px; }
+        ul { margin-bottom: 15px; }
+        .highlight { background-color: #fff3cd; padding: 2px 5px; border-radius: 3px; font-weight: bold; }
+        footer { margin-top: 50px; font-size: 0.9em; color: #666; text-align: center; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Privacy Policy</h1>
+        <p>Last Updated: June 27, 2026</p>
+
+        <p>Your privacy is critically important to us. This Privacy Policy explains how <strong>Protein Tracker</strong> handles your information.</p>
+
+        <h2>1. Data Storage</h2>
+        <p><strong>We do not store your personal data on our servers.</strong> All food logs, weight entries, and personal profile information are stored <span class="highlight">locally on your device</span> using an encrypted local database (Hive).</p>
+
+        <h2>2. AI Analysis & Data Transmission</h2>
+        <p>To provide food analysis capabilities, the app sends specific data to our AI processing partner:</p>
+        <ul>
+            <li><strong>Data Sent:</strong> When you log food via text or image, that text or image is sent to our backend.</li>
+            <li><strong>AI Provider:</strong> We use <strong>OpenRouter</strong> to access advanced AI models. Your data is passed through our secure Cloudflare Worker proxy to OpenRouter for the sole purpose of nutritional analysis.</li>
+            <li><strong>Retention:</strong> Our backend acts as a "pass-through" only. We do not log or store the images or text you send for analysis on any server or database.</li>
+        </ul>
+
+        <h2>3. Firebase Services</h2>
+        <p>We use Firebase for basic app infrastructure:</p>
+        <ul>
+            <li><strong>Authentication:</strong> We use Firebase Anonymous Authentication to provide a secure, unique ID for your device without requiring personal details like email or name.</li>
+            <li><strong>App Check:</strong> We use Firebase App Check to ensure that only genuine versions of our app can communicate with our backend.</li>
+        </ul>
+
+        <h2>4. Product Analytics & Usage Data (Mixpanel)</h2>
+        <p>To improve app performance, troubleshoot errors, and understand how users interact with our features, we use <strong>Mixpanel</strong> for product analytics. The analytics data collected is tied to an anonymous ID and includes:</p>
+        <ul>
+            <li><strong>Feature Usage & Navigation:</strong> Onboarding step progress, food logging interactions (e.g., input method like text vs. photo, meal category), AI response duration, weight logging events, daily streaks, reminder settings, and screen navigation.</li>
+            <li><strong>Fitness & Goal Metrics:</strong> Anonymized fitness parameters provided during setup (such as age range, biological sex, height, starting and target weight, physical activity level, and daily calorie/protein goals) to help us assess goal adherence and optimize nutritional calculation models.</li>
+            <li><strong>Device & Technical Diagnostics:</strong> Device model, OS version, app version, and coarse locale/country.</li>
+        </ul>
+        <p><strong>We never sell, rent, or monetize your analytics data.</strong> We do not track precise GPS locations, and we do not require your email address, phone number, or real identity to use the app.</p>
+
+        <h2>5. Third-Party Services Summary</h2>
+        <p>Your data is processed only by trusted service providers strictly necessary for app functionality:</p>
+        <ul>
+            <li><strong>OpenRouter / Cloudflare:</strong> For secure, temporary AI nutrition processing (pass-through only).</li>
+            <li><strong>Firebase (Google):</strong> For anonymous authentication and app integrity attestation.</li>
+            <li><strong>Mixpanel:</strong> For aggregated, privacy-focused usage analytics and feature improvements.</li>
+        </ul>
+
+        <h2>6. Your Control & Data Deletion</h2>
+        <p>Since your meal logs and personal history are stored locally on your device, you have complete control. Deleting the app will permanently remove all locally stored data from your device.</p>
+
+        <h2>7. Contact Us</h2>
+        <p>If you have any questions about this Privacy Policy or our data practices, you can contact us at tithipal699@gamil.com</p>
+    </div>
+
+    <footer>
+        &copy; 2026 Lunar Day Apps. All rights reserved.
+    </footer>
+</body>
+</html>
