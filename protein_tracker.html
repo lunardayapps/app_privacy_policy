@@ -31,50 +31,69 @@
 <body>
     <div class="container">
         <h1>Privacy Policy</h1>
-        <p>Last Updated: June 27, 2026</p>
+        <p>Last Updated: December 7, 2026</p>
 
-        <p>Your privacy is critically important to us. This Privacy Policy explains how <strong>Protein Tracker</strong> handles your information.</p>
+        <p>Your privacy is critically important to us. This Privacy Policy explains how <strong>Protein Tracker</strong> (developed by Lunar Day Apps) handles your information across iOS, Android, and web/desktop.</p>
 
-        <h2>1. Data Storage</h2>
-        <p><strong>We do not store your personal data on our servers.</strong> All food logs, weight entries, and personal profile information are stored <span class="highlight">locally on your device</span> using an encrypted local database (Hive).</p>
+        <h2>1. Local-First Data Storage</h2>
+        <p><strong>We do not store your personal food or weight logs on our servers.</strong> Your meal logs, weight entries, reminders, preferences, and profile settings are stored <span class="highlight">locally on your device</span> using an on-device Hive database protected by your device's operating system sandbox.</p>
 
-        <h2>2. AI Analysis & Data Transmission</h2>
-        <p>To provide food analysis capabilities, the app sends specific data to our AI processing partner:</p>
+        <h2>2. AI Meal Analysis &amp; Barcode Lookup</h2>
+        <p>When you use AI-powered logging or barcode scanning, only the input needed for that request is transmitted over HTTPS:</p>
         <ul>
-            <li><strong>Data Sent:</strong> When you log food via text or image, that text or image is sent to our backend.</li>
-            <li><strong>AI Provider:</strong> We use <strong>OpenRouter</strong> to access advanced AI models. Your data is passed through our secure Cloudflare Worker proxy to OpenRouter for the sole purpose of nutritional analysis.</li>
-            <li><strong>Retention:</strong> Our backend acts as a "pass-through" only. We do not log or store the images or text you send for analysis on any server or database.</li>
+            <li><strong>AI Text &amp; Photo Logging / Food Suggestions:</strong> Meal descriptions, food photos, and macro context needed for meal suggestions are sent through our Cloudflare Worker backend to <strong>OpenRouter</strong> AI models strictly to generate nutritional estimates. Our backend acts as a pass-through proxy and does not store your meal logs or food photos in a server database.</li>
+            <li><strong>Nutrition Lookup Tools:</strong> During text-based AI analysis, our backend may query external nutrition references (such as FatSecret) using food item names only, with no personal identifiers attached.</li>
+            <li><strong>Barcode Scanner:</strong> When you scan a packaged food barcode, the barcode number is sent directly to <strong>Open Food Facts</strong> to retrieve product nutrition facts.</li>
         </ul>
 
-        <h2>3. Firebase Services</h2>
-        <p>We use Firebase for basic app infrastructure:</p>
+        <h2>3. Device Permissions</h2>
+        <p>Protein Tracker requests device permissions only when you use the corresponding feature:</p>
         <ul>
-            <li><strong>Authentication:</strong> We use Firebase Anonymous Authentication to provide a secure, unique ID for your device without requiring personal details like email or name.</li>
-            <li><strong>App Check:</strong> We use Firebase App Check to ensure that only genuine versions of our app can communicate with our backend.</li>
+            <li><strong>Camera:</strong> Used to photograph meals for AI nutrition estimation and to scan food barcodes.</li>
+            <li><strong>Photo Library:</strong> Used when you choose an existing meal photo from your gallery for AI analysis.</li>
+            <li><strong>Notifications:</strong> Used for local on-device meal and weigh-in reminders, and—if enabled on iOS—for delivering replies from in-app customer support.</li>
         </ul>
 
-        <h2>4. Product Analytics & Usage Data (Mixpanel)</h2>
-        <p>To improve app performance, troubleshoot errors, and understand how users interact with our features, we use <strong>Mixpanel</strong> for product analytics. The analytics data collected is tied to an anonymous ID and includes:</p>
+        <h2>4. Firebase Services</h2>
+        <p>We use Google Firebase for core app security and infrastructure without requiring an email address or password:</p>
         <ul>
-            <li><strong>Feature Usage & Navigation:</strong> Onboarding step progress, food logging interactions (e.g., input method like text vs. photo, meal category), AI response duration, weight logging events, daily streaks, reminder settings, and screen navigation.</li>
-            <li><strong>Fitness & Goal Metrics:</strong> Anonymized fitness parameters provided during setup (such as age range, biological sex, height, starting and target weight, physical activity level, and daily calorie/protein goals) to help us assess goal adherence and optimize nutritional calculation models.</li>
-            <li><strong>Device & Technical Diagnostics:</strong> Device model, OS version, app version, and coarse locale/country.</li>
-        </ul>
-        <p><strong>We never sell, rent, or monetize your analytics data.</strong> We do not track precise GPS locations, and we do not require your email address, phone number, or real identity to use the app.</p>
-
-        <h2>5. Third-Party Services Summary</h2>
-        <p>Your data is processed only by trusted service providers strictly necessary for app functionality:</p>
-        <ul>
-            <li><strong>OpenRouter / Cloudflare:</strong> For secure, temporary AI nutrition processing (pass-through only).</li>
-            <li><strong>Firebase (Google):</strong> For anonymous authentication and app integrity attestation.</li>
-            <li><strong>Mixpanel:</strong> For aggregated, privacy-focused usage analytics and feature improvements.</li>
+            <li><strong>Firebase Anonymous Authentication:</strong> Assigns an anonymous, unique identifier to your app installation to authenticate requests to our AI backend.</li>
+            <li><strong>Firebase App Check:</strong> Verifies app integrity (using Play Integrity on Android and App Attest on iOS) so only genuine builds of Protein Tracker can access our backend.</li>
         </ul>
 
-        <h2>6. Your Control & Data Deletion</h2>
-        <p>Since your meal logs and personal history are stored locally on your device, you have complete control. Deleting the app will permanently remove all locally stored data from your device.</p>
+        <h2>5. In-App Support &amp; Feedback (Feeddo)</h2>
+        <p>If you open the in-app AI support chat or community feedback/bug-report board, we use the <strong>Feeddo</strong> SDK to power messaging and feature requests. Feeddo may receive:</p>
+        <ul>
+            <li><strong>Identifiers &amp; Profile Context:</strong> Your anonymous Firebase user ID, any display name you chose to enter during onboarding or profile setup, and non-identifying fitness profile attributes (such as unit system, age, sex, weight, goal weight, activity level, and goal direction) to give support relevant context.</li>
+            <li><strong>Support Content &amp; Push Tokens:</strong> Messages, bug reports, or feature requests you submit, and on iOS your Apple Push Notification service (APNs) token when notifications are permitted so you can receive support replies.</li>
+        </ul>
 
-        <h2>7. Contact Us</h2>
-        <p>If you have any questions about this Privacy Policy or our data practices, you can contact us at tithipal699@gamil.com</p>
+        <h2>6. Product Analytics &amp; Usage Data (Mixpanel)</h2>
+        <p>To improve app performance, troubleshoot issues, and understand feature usage, we use <strong>Mixpanel</strong> tied to an anonymous device/installation identifier:</p>
+        <ul>
+            <li><strong>Onboarding &amp; Navigation:</strong> Onboarding start, step-by-step progress and completion duration, screen/tab switches, app opens (including streak days and total log counts when recorded), and in-app review prompt actions.</li>
+            <li><strong>Food Logging &amp; AI Telemetry:</strong> When you open the food logger or start a scan, input method (text, photo, barcode, manual, or AI suggestion), food item names, meal categories (breakfast, lunch, dinner, snack, or moved meals), calories and macro totals (protein, carbs, fat), whether an entry was edited or deleted, smart suggestion interactions (suggestion ID, food name, action), daily goal completion events, AI message length and whether an image was attached (not the chat text or photo itself), AI response latency/length, and AI error diagnostics.</li>
+            <li><strong>Weight, Fitness &amp; Profile Metrics:</strong> Parameters entered during onboarding or profile edits—including any display name you choose to enter, biological sex, age, height, current/starting and target weight (and weight-change deltas/timestamps), activity level, training type, goal direction, and daily calorie/protein targets.</li>
+            <li><strong>Preferences &amp; Reminders:</strong> Reminder toggles and scheduled reminder times, preferred units, pinned dashboard metric, and language/settings updates.</li>
+            <li><strong>Device &amp; Automatic Technical Diagnostics:</strong> Automatic Mixpanel SDK metadata such as device model, OS version, app version, and coarse locale/country.</li>
+        </ul>
+        <p><strong>We never sell, rent, or monetize your data.</strong> We do not collect precise GPS location, and we do not require an account, email address, or phone number to use the app.</p>
+
+        <h2>7. Third-Party Services Summary</h2>
+        <p>Your information is processed only by service providers strictly necessary for app functionality:</p>
+        <ul>
+            <li><strong>Cloudflare / OpenRouter:</strong> Secure pass-through AI nutrition analysis and short-lived per-user rate limiting.</li>
+            <li><strong>Open Food Facts:</strong> Public packaged-food nutrition lookup by barcode.</li>
+            <li><strong>Firebase (Google):</strong> Anonymous authentication and App Check integrity verification.</li>
+            <li><strong>Feeddo:</strong> In-app AI support chat, bug reports, and feature request board.</li>
+            <li><strong>Mixpanel:</strong> Privacy-focused product analytics and diagnostics.</li>
+        </ul>
+
+        <h2>8. Your Control &amp; Data Deletion</h2>
+        <p>Because your food logs, weight history, and profile stay on your device, you can edit or delete entries inside the app at any time, or uninstall the app to permanently remove all locally stored data. If you have submitted support messages via Feeddo and wish to request deletion of those messages, contact us using the email below.</p>
+
+        <h2>9. Contact Us</h2>
+        <p>If you have any questions about this Privacy Policy or our data practices, contact us at <a href="mailto:privacy@lunarday.com">privacy@lunarday.com</a>.</p>
     </div>
 
     <footer>
