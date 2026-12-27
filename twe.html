@@ -1,0 +1,884 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <meta name="description" content="Privacy Policy for Twe (com.twe.daily.planner) explaining what data is stored on your device, sent to our server, and processed by third-party services.">
+  <title>Privacy Policy — Twe</title>
+  <style>
+    :root {
+      --bg-light: #faf7f2;
+      --bg-dark: #14181c;
+      --surface-light: #ffffff;
+      --surface-dark: #1c2228;
+      --surface-soft-light: #f3ede3;
+      --surface-soft-dark: #232b33;
+      --text-light: #222629;
+      --text-dark: #ece8e1;
+      --muted-light: #596068;
+      --muted-dark: #a6afb8;
+      --border-light: #e2dad0;
+      --border-dark: #303942;
+      --accent-light: #2d6a4f;
+      --accent-dark: #74c69d;
+      --accent-soft-light: #e7f3ec;
+      --accent-soft-dark: #1b3126;
+      --warn-bg-light: #fff4e0;
+      --warn-bg-dark: #332712;
+      --warn-border-light: #d99b26;
+      --warn-border-dark: #e0a63b;
+      --warn-text-light: #5c3d00;
+      --warn-text-dark: #f7dca0;
+      --scroll-track-light: #eee7dc;
+      --scroll-track-dark: #1c2228;
+      --scroll-thumb-light: #8d867a;
+      --scroll-thumb-dark: #6b7682;
+
+      --bg: var(--bg-light);
+      --surface: var(--surface-light);
+      --surface-soft: var(--surface-soft-light);
+      --text: var(--text-light);
+      --muted: var(--muted-light);
+      --border: var(--border-light);
+      --accent: var(--accent-light);
+      --accent-soft: var(--accent-soft-light);
+      --warn-bg: var(--warn-bg-light);
+      --warn-border: var(--warn-border-light);
+      --warn-text: var(--warn-text-light);
+      --scroll-track: var(--scroll-track-light);
+      --scroll-thumb: var(--scroll-thumb-light);
+
+      color-scheme: light dark;
+      font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      line-height: 1.65;
+      scroll-behavior: smooth;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: var(--bg-dark);
+        --surface: var(--surface-dark);
+        --surface-soft: var(--surface-soft-dark);
+        --text: var(--text-dark);
+        --muted: var(--muted-dark);
+        --border: var(--border-dark);
+        --accent: var(--accent-dark);
+        --accent-soft: var(--accent-soft-dark);
+        --warn-bg: var(--warn-bg-dark);
+        --warn-border: var(--warn-border-dark);
+        --warn-text: var(--warn-text-dark);
+        --scroll-track: var(--scroll-track-dark);
+        --scroll-thumb: var(--scroll-thumb-dark);
+      }
+    }
+
+    @supports (color: light-dark(white, black)) {
+      :root {
+        --bg: light-dark(var(--bg-light), var(--bg-dark));
+        --surface: light-dark(var(--surface-light), var(--surface-dark));
+        --surface-soft: light-dark(var(--surface-soft-light), var(--surface-soft-dark));
+        --text: light-dark(var(--text-light), var(--text-dark));
+        --muted: light-dark(var(--muted-light), var(--muted-dark));
+        --border: light-dark(var(--border-light), var(--border-dark));
+        --accent: light-dark(var(--accent-light), var(--accent-dark));
+        --accent-soft: light-dark(var(--accent-soft-light), var(--accent-soft-dark));
+        --warn-bg: light-dark(var(--warn-bg-light), var(--warn-bg-dark));
+        --warn-border: light-dark(var(--warn-border-light), var(--warn-border-dark));
+        --warn-text: light-dark(var(--warn-text-light), var(--warn-text-dark));
+        --scroll-track: light-dark(var(--scroll-track-light), var(--scroll-track-dark));
+        --scroll-thumb: light-dark(var(--scroll-thumb-light), var(--scroll-thumb-dark));
+      }
+    }
+
+    :root {
+      scrollbar-color: var(--scroll-thumb) var(--scroll-track);
+      accent-color: var(--accent);
+    }
+
+    @supports not (scrollbar-color: auto) {
+      ::-webkit-scrollbar {
+        width: 10px;
+        height: 10px;
+      }
+      ::-webkit-scrollbar-track {
+        background: var(--scroll-track);
+      }
+      ::-webkit-scrollbar-thumb {
+        background: var(--scroll-thumb);
+        border-radius: 999px;
+      }
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background-color: var(--bg);
+      color: var(--text);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .page {
+      max-inline-size: 56rem;
+      margin-inline: auto;
+      padding: clamp(1.25rem, 4vw, 3rem) clamp(1rem, 4vw, 2rem) 4rem;
+    }
+
+    .site-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding-block-end: 1.5rem;
+      border-block-end: 1px solid var(--border);
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.7rem;
+      font-weight: 700;
+      font-size: 1.15rem;
+      letter-spacing: -0.01em;
+    }
+
+    .brand-icon {
+      inline-size: 2rem;
+      block-size: 2rem;
+      border-radius: 0.65rem;
+      display: grid;
+      place-items: center;
+      background-color: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid var(--border);
+    }
+
+    .meta-badge {
+      font-size: 0.875rem;
+      color: var(--muted);
+      background-color: var(--surface-soft);
+      border: 1px solid var(--border);
+      padding: 0.35rem 0.75rem;
+      border-radius: 999px;
+    }
+
+    .hero {
+      padding-block: 2rem 1.25rem;
+    }
+
+    h1 {
+      margin: 0 0 0.75rem;
+      font-size: clamp(1.9rem, 4.2vw, 2.6rem);
+      line-height: 1.18;
+      letter-spacing: -0.025em;
+    }
+
+    .lead {
+      margin: 0;
+      font-size: 1.075rem;
+      color: var(--muted);
+      max-inline-size: 64ch;
+    }
+
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+      gap: 0.9rem;
+      margin-block: 1.5rem 2rem;
+    }
+
+    .summary-card {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 1rem;
+      padding: 1rem 1.1rem;
+    }
+
+    .summary-card strong {
+      display: block;
+      font-size: 0.95rem;
+      color: var(--accent);
+      margin-block-end: 0.25rem;
+    }
+
+    .summary-card p {
+      margin: 0;
+      font-size: 0.92rem;
+      color: var(--muted);
+    }
+
+    .toc {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 1rem;
+      padding: 1.1rem 1.25rem;
+      margin-block-end: 2.25rem;
+    }
+
+    .toc-title {
+      margin: 0 0 0.65rem;
+      font-size: 0.95rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+    }
+
+    .toc ol {
+      margin: 0;
+      padding-inline-start: 1.25rem;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+      gap: 0.35rem 1.5rem;
+      font-size: 0.95rem;
+    }
+
+    a {
+      color: var(--accent);
+      text-underline-offset: 0.18em;
+    }
+
+    a:hover {
+      text-decoration-thickness: 2px;
+    }
+
+    a:focus-visible,
+    [tabindex="0"]:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
+      border-radius: 4px;
+    }
+
+    section {
+      margin-block-end: 2.35rem;
+      scroll-margin-top: 1.25rem;
+    }
+
+    h2 {
+      margin: 0 0 0.8rem;
+      font-size: 1.38rem;
+      line-height: 1.25;
+      letter-spacing: -0.015em;
+      padding-block-end: 0.45rem;
+      border-block-end: 1px solid var(--border);
+    }
+
+    h3 {
+      margin: 1.35rem 0 0.45rem;
+      font-size: 1.05rem;
+      line-height: 1.35;
+    }
+
+    p,
+    li {
+      max-inline-size: 70ch;
+    }
+
+    p {
+      margin: 0 0 0.9rem;
+    }
+
+    ul {
+      margin: 0 0 1rem;
+      padding-inline-start: 1.3rem;
+    }
+
+    li {
+      margin-block-end: 0.45rem;
+    }
+
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+      font-size: 0.88em;
+      background-color: var(--surface-soft);
+      border: 1px solid var(--border);
+      padding: 0.08em 0.35em;
+      border-radius: 0.35rem;
+      overflow-wrap: anywhere;
+    }
+
+    .callout {
+      background-color: var(--warn-bg);
+      color: var(--warn-text);
+      border-inline-start: 4px solid var(--warn-border);
+      border-radius: 0.75rem;
+      padding: 0.95rem 1.15rem;
+      margin-block: 1rem 1.25rem;
+      font-size: 0.95rem;
+    }
+
+    .callout p:last-child {
+      margin-block-end: 0;
+    }
+
+    /* Responsive table */
+    .table-wrapper {
+      overflow: auto;
+      max-inline-size: 100%;
+      margin-block: 1rem 1.35rem;
+      border: 1px solid var(--border);
+      border-radius: 0.9rem;
+      background-color: var(--surface);
+      container-type: inline-size;
+    }
+
+    table {
+      inline-size: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+      font-size: 0.92rem;
+      text-align: start;
+    }
+
+    caption {
+      caption-side: top;
+      text-align: start;
+      font-size: 0.86rem;
+      color: var(--muted);
+      padding: 0.75rem 1rem 0.45rem;
+      background-color: var(--surface);
+    }
+
+    thead {
+      position: sticky;
+      inset-block-start: 0;
+      z-index: 1;
+    }
+
+    thead th {
+      background-color: var(--surface-soft);
+      color: var(--text);
+      font-weight: 700;
+      padding: 0.7rem 1rem;
+      border-block: 1px solid var(--border);
+      white-space: nowrap;
+    }
+
+    tbody th,
+    tbody td {
+      padding: 0.75rem 1rem;
+      border-block-end: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    tbody tr:last-child th,
+    tbody tr:last-child td {
+      border-block-end: none;
+    }
+
+    tbody th {
+      position: sticky;
+      inset-inline-start: 0;
+      background-color: var(--surface);
+      font-weight: 600;
+      min-inline-size: 9.5rem;
+    }
+
+    @container (width < 600px) {
+      table,
+      thead,
+      tbody,
+      tr,
+      th,
+      td {
+        display: block;
+      }
+
+      thead {
+        display: none;
+      }
+
+      tbody tr {
+        border-block-end: 1px solid var(--border);
+        padding: 0.4rem 0;
+      }
+
+      tbody tr:last-child {
+        border-block-end: none;
+      }
+
+      tbody th,
+      tbody td {
+        border-block-end: none;
+        padding: 0.35rem 1rem;
+      }
+
+      tbody th {
+        position: static;
+        background-color: var(--surface-soft);
+        margin: 0.25rem 0.65rem 0.35rem;
+        padding: 0.45rem 0.7rem;
+        border-radius: 0.5rem;
+      }
+
+      #services-table td:nth-child(2)::before {
+        content: "Data received: ";
+        font-weight: 600;
+        color: var(--muted);
+      }
+
+      #services-table td:nth-child(3)::before {
+        content: "Purpose: ";
+        font-weight: 600;
+        color: var(--muted);
+      }
+
+      #permissions-table td:nth-child(2)::before {
+        content: "Platform: ";
+        font-weight: 600;
+        color: var(--muted);
+      }
+
+      #permissions-table td:nth-child(3)::before {
+        content: "Why it is needed: ";
+        font-weight: 600;
+        color: var(--muted);
+      }
+    }
+
+    .site-footer {
+      margin-block-start: 3rem;
+      padding-block-start: 1.5rem;
+      border-block-end: none;
+      border-block-start: 1px solid var(--border);
+      font-size: 0.9rem;
+      color: var(--muted);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    @media print {
+      :root {
+        --bg: #ffffff;
+        --surface: #ffffff;
+        --surface-soft: #f5f5f5;
+        --text: #000000;
+        --muted: #333333;
+        --border: #cccccc;
+      }
+      .toc {
+        display: none;
+      }
+      .table-wrapper {
+        border: 1px solid #cccccc;
+      }
+      a {
+        color: #000000;
+        text-decoration: underline;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header class="site-header">
+      <div class="brand">
+        <span class="brand-icon" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+            <path d="m9 12 2 2 4-4"/>
+          </svg>
+        </span>
+        <span>Twe</span>
+      </div>
+      <span class="meta-badge">Effective date: December 25, 2026</span>
+    </header>
+
+    <main>
+      <article>
+        <div class="hero">
+          <h1>Privacy Policy</h1>
+          <p class="lead">
+            This Privacy Policy explains how <strong>Twe</strong> (package ID
+            <code>com.twe.daily.planner</code>) handles your information across the mobile app,
+            our backend API, and the third-party services that power AI planning, voice
+            transcription, authentication, and weather theming.
+          </p>
+        </div>
+
+        <div class="summary-grid" aria-label="Privacy highlights">
+          <div class="summary-card">
+            <strong>Local-first tasks</strong>
+            <p>Your tasks, history, schedules, and widget snapshots are stored locally on your device.</p>
+          </div>
+          <div class="summary-card">
+            <strong>No accounts or ads</strong>
+            <p>We use anonymous sign-in tokens only. There are no ads, analytics SDKs, or data brokers.</p>
+          </div>
+          <div class="summary-card">
+            <strong>AI &amp; voice in transit</strong>
+            <p>Chat messages, voice recordings, and memory notes are sent to our server and OpenRouter to respond.</p>
+          </div>
+        </div>
+
+        <nav class="toc" aria-label="Table of contents">
+          <p class="toc-title">On this page</p>
+          <ol>
+            <li><a href="#on-device">Information Stored on Your Device</a></li>
+            <li><a href="#server-data">Information Sent to Our Server</a></li>
+            <li><a href="#third-parties">Third-Party Services</a></li>
+            <li><a href="#logging">Operational Logs &amp; Security</a></li>
+            <li><a href="#permissions">Device Permissions</a></li>
+            <li><a href="#how-we-use">How We Use Information</a></li>
+            <li><a href="#retention-controls">Data Retention &amp; Your Controls</a></li>
+            <li><a href="#children">Children's Privacy</a></li>
+            <li><a href="#international">International Data Transfers</a></li>
+            <li><a href="#changes">Changes to This Policy</a></li>
+            <li><a href="#contact">Contact Us</a></li>
+          </ol>
+        </nav>
+
+        <section id="on-device">
+          <h2>1. Information Stored on Your Device</h2>
+          <p>
+            Twe is designed so your day-to-day planner stays on your device in local SQLite
+            databases and OS storage:
+          </p>
+          <ul>
+            <li>
+              <strong>Tasks &amp; history (<code>adhd_planner_tasks.db</code>):</strong> task
+              titles, notes, optional typed addresses, categories and custom categories, schedules,
+              recurrence rules, durations, alert levels and importance reasons, sub-steps, and
+              creation/completion timestamps. (Attachment slots store local placeholder identifiers
+              only; the app does not currently upload photos or audio files attached to tasks.)
+            </li>
+            <li>
+              <strong>Companion memories &amp; preferences (<code>pet_memory.db</code>):</strong>
+              helpful notes Twe remembers about you (such as your preferred name, focus needs,
+              peak focus hours, preferred categories, people/routines you share, and vector
+              embeddings), plus reminder settings, quiet hours, check-in schedules, notification
+              permission state, and onboarding completion status.
+            </li>
+            <li>
+              <strong>Home screen widget snapshot:</strong> a local JSON summary of today's
+              tasks, progress count, Star-Seeds, and theme colors shared solely with Twe's native
+              Android AppWidgets and iOS WidgetKit extension.
+            </li>
+            <li>
+              <strong>Temporary voice recordings:</strong> when you record a voice message, audio
+              is temporarily saved as a 16 kHz mono WAV file in your device's temporary directory
+              and deleted immediately after the app reads it to send for transcription.
+            </li>
+            <li>
+              <strong>Local notifications &amp; alarms:</strong> all reminders and Twe call
+              alarms are scheduled directly on your device. No push notification server is used.
+            </li>
+          </ul>
+        </section>
+
+        <section id="server-data">
+          <h2>2. Information Sent to Our Server</h2>
+          <p>
+            When you use AI chat, voice features, memory search/embeddings, or session setup, the
+            app communicates over HTTPS with our backend API hosted on Cloudflare Workers at
+            <code>adhd-planner-api.tithipal699.workers.dev</code>.
+          </p>
+          <ul>
+            <li>
+              <strong>Anonymous authentication &amp; attestation headers:</strong> a Firebase
+              anonymous user ID (UID), short-lived Firebase ID token
+              (<code>Authorization: Bearer</code>), and Firebase App Check token
+              (<code>X-Firebase-AppCheck</code>) to verify requests come from a genuine app
+              instance. We do not collect your email address, phone number, or password.
+            </li>
+            <li>
+              <strong>AI chat &amp; voice messages:</strong> the text you type or speak, recent
+              messages from the current conversation session, your local timestamp and timezone,
+              custom category labels, and up to 3 relevant Twe Memory notes. If raw audio is
+              submitted to the voice endpoint, base64-encoded audio is sent for processing.
+            </li>
+            <li>
+              <strong>Voice transcription audio:</strong> audio recordings (WAV, up to 10 MB) and
+              an optional language hint are uploaded to <code>/api/companion/transcribe</code> to
+              convert speech to text and clean up filler words before you review or continue.
+            </li>
+            <li>
+              <strong>Memory text for semantic search (embeddings):</strong> short text notes
+              saved to Twe's Memory (up to 16 notes per batch, capped at 256 characters each) are
+              sent to <code>/api/embeddings</code> to generate numeric vectors returned to and
+              stored on your device.
+              <strong>This includes information you enter during onboarding</strong>—your preferred
+              name, self-identified focus/neurodivergence (e.g. ADHD) selection, primary focus
+              goal, peak focus window, and preferred task lists—which you should consider
+              health-adjacent or sensitive personal information.
+            </li>
+            <li>
+              <strong>Task details in transit during AI tool calls:</strong> because Twe uses
+              client-side tools, your tasks are not synced in bulk to our server. However, when you
+              ask Twe to look up, create, update, or delete tasks or check past history, the
+              relevant task details (such as title, note, typed address, category, schedule, and
+              steps) are sent through our server and AI provider for that conversation turn.
+            </li>
+            <li>
+              <strong>Network metadata:</strong> standard request data including your IP address
+              (used at the Cloudflare edge for routing and in-memory rate limiting on
+              <code>/api/embeddings</code>), HTTP method, route path, status code, and latency.
+            </li>
+          </ul>
+          <p>
+            <em>Note on server-side task storage:</em> our backend includes optional task storage
+            endpoints (<code>/api/tasks</code> backed by Cloudflare KV), but the current version
+            of the Twe mobile app does not call those endpoints and keeps your task list locally
+            on your device.
+          </p>
+        </section>
+
+        <section id="third-parties">
+          <h2>3. Third-Party Services</h2>
+          <p>
+            We do not sell, rent, or trade your personal information, and we do not use
+            advertising networks or behavioral tracking SDKs. To provide core functionality, Twe
+            shares limited data with the following service providers:
+          </p>
+
+          <div tabindex="0" role="region" aria-labelledby="services-caption" class="table-wrapper">
+            <table id="services-table">
+              <caption id="services-caption">Third-party services used by Twe</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Service</th>
+                  <th scope="col">Data received</th>
+                  <th scope="col">Purpose</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">OpenRouter &amp; upstream AI models</th>
+                  <td>
+                    Chat messages, session history, tool-call results (task fields), up to 3 memory
+                    snippets (sent to chat/voice models such as <code>meta/muse-ember</code> and
+                    <code>minimax/minimax-m3.1-flash</code>); voice audio recordings (sent to
+                    <code>elevenlabs/scribe-v2</code> for transcription, or
+                    <code>openai/gpt-audio</code> as fallback); memory text (sent to
+                    <code>google/gemini-embedding-2</code> for embeddings).
+                  </td>
+                  <td>AI companion replies, task planning, speech-to-text, transcript cleanup, and semantic memory embeddings.</td>
+                </tr>
+                <tr>
+                  <th scope="row">Cloudflare</th>
+                  <td>Requests routed to our Worker API, IP address, request metadata, and sampled operational logs.</td>
+                  <td>API hosting, edge security, rate limiting, and backend reliability monitoring.</td>
+                </tr>
+                <tr>
+                  <th scope="row">Google Firebase (<code>twe-app-2026</code>)</th>
+                  <td>Anonymous authentication UID/tokens; device/app attestation signals via Play Integrity (Android) or App Attest / DeviceCheck (iOS).</td>
+                  <td>Anonymous session auth and abuse prevention. Firebase Analytics, Crashlytics, and Firestore are <strong>not</strong> used.</td>
+                </tr>
+                <tr>
+                  <th scope="row">WeatherAPI.com</th>
+                  <td>Your device IP address (via direct HTTPS request using <code>q=auto:ip</code>) to resolve approximate city, local time, and current weather.</td>
+                  <td>Matching Twe's treehouse sky, lighting, and app theme to local conditions.</td>
+                </tr>
+                <tr>
+                  <th scope="row">Google Fonts CDN</th>
+                  <td>Standard HTTP request metadata (IP address, user agent) when downloading the <code>Lexend</code> font if not yet cached.</td>
+                  <td>Rendering app typography consistently.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <p>
+            Each provider processes data under its own privacy policy and terms. You can review
+            their policies at:
+            <a href="https://openrouter.ai/privacy" rel="noopener noreferrer">OpenRouter</a>,
+            <a href="https://elevenlabs.io/privacy-policy" rel="noopener noreferrer">ElevenLabs</a>,
+            <a href="https://www.cloudflare.com/privacypolicy/" rel="noopener noreferrer">Cloudflare</a>,
+            <a href="https://firebase.google.com/support/privacy" rel="noopener noreferrer">Google Firebase</a>,
+            <a href="https://policies.google.com/privacy" rel="noopener noreferrer">Google</a>, and
+            <a href="https://www.weatherapi.com/privacy.aspx" rel="noopener noreferrer">WeatherAPI.com</a>.
+          </p>
+        </section>
+
+        <section id="logging">
+          <h2>4. Operational Logs &amp; Security</h2>
+          <p>
+            We use HTTPS/TLS to encrypt data in transit between the app, our server, and third-party
+            APIs. Before saving any fact to Twe's Memory database on device, an automated filter
+            blocks common secrets including payment card numbers, Social Security numbers, and
+            entries containing terms such as <code>password</code>, <code>passcode</code>,
+            <code>pin code</code>, <code>otp</code>, <code>secret key</code>, <code>cvv</code>, or
+            <code>cvc</code>. Our AI system prompt also instructs Twe not to save financial cards,
+            passwords, OTPs, or street addresses into memory.
+          </p>
+          <div class="callout" role="note">
+            <p>
+              <strong>Operational logging disclosure:</strong> Our Cloudflare Worker has
+              observability logs and traces enabled at a <strong>10% sampling rate</strong>.
+              Sampled logs may record request paths, status codes, timings, AI replies, speech
+              transcripts, and tool-call arguments (which can include task details or memory notes
+              processed during that turn) for debugging and service reliability. Logs are retained
+              according to Cloudflare's log retention settings and are not used for advertising or
+              profiling.
+            </p>
+          </div>
+          <p>
+            We apply reasonable technical safeguards to protect our infrastructure; however, no
+            method of electronic transmission or storage is completely secure.
+          </p>
+        </section>
+
+        <section id="permissions">
+          <h2>5. Device Permissions</h2>
+          <p>
+            Twe only requests permissions needed to deliver its features:
+          </p>
+
+          <div tabindex="0" role="region" aria-labelledby="permissions-caption" class="table-wrapper">
+            <table id="permissions-table">
+              <caption id="permissions-caption">Permissions requested by Twe</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Permission</th>
+                  <th scope="col">Platform</th>
+                  <th scope="col">Why it is needed</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">Microphone</th>
+                  <td>Android &amp; iOS</td>
+                  <td>Records voice messages only when you actively tap the mic so Twe can transcribe them.</td>
+                </tr>
+                <tr>
+                  <th scope="row">Notifications</th>
+                  <td>Android &amp; iOS</td>
+                  <td>Sends local task reminders, follow-up nudges, and daily check-ins scheduled on your device.</td>
+                </tr>
+                <tr>
+                  <th scope="row">Exact Alarms / AlarmKit</th>
+                  <td>Android &amp; iOS</td>
+                  <td>Triggers time-critical "Very Important" Twe call alarms accurately (including during Silent or Focus mode on iOS).</td>
+                </tr>
+                <tr>
+                  <th scope="row">Full-Screen Intent &amp; Display Over Other Apps</th>
+                  <td>Android</td>
+                  <td>Shows the incoming Twe call alarm screen for Very Important tasks on the lock screen or over other apps when enabled by you.</td>
+                </tr>
+                <tr>
+                  <th scope="row">Wake Lock, Vibration &amp; Boot Completed</th>
+                  <td>Android</td>
+                  <td>Wakes the screen/vibrates for alarms and reschedules your local reminders after a device restart or timezone change.</td>
+                </tr>
+                <tr>
+                  <th scope="row">Live Activities</th>
+                  <td>iOS</td>
+                  <td>Supports ongoing focus and timer status surfaces on supported iOS devices.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p>
+            You can revoke any permission at any time in your device's system settings.
+          </p>
+        </section>
+
+        <section id="how-we-use">
+          <h2>6. How We Use Information</h2>
+          <p>We use the information described above strictly to:</p>
+          <ul>
+            <li>Provide your local task planner, focus sessions, reminders, and home screen widgets.</li>
+            <li>Transcribe voice recordings and generate helpful AI companion replies and task updates.</li>
+            <li>Remember preferences, routines, and focus context you choose to share (or ask Twe to forget).</li>
+            <li>Match the app's visual sky and lighting theme to your approximate local weather and time of day.</li>
+            <li>Authenticate requests, prevent abuse/spam, enforce rate limits, and keep the API reliable.</li>
+          </ul>
+          <p>
+            We do <strong>not</strong> sell personal data, show targeted ads, or use your planner
+            data to build advertising profiles.
+          </p>
+        </section>
+
+        <section id="retention-controls">
+          <h2>7. Data Retention &amp; Your Controls</h2>
+          <ul>
+            <li>
+              <strong>Manage or forget memories:</strong> open the navigation drawer &rarr;
+              <strong>Twe's Memory</strong> to inspect, pin, edit, add, or delete ("Forget") any
+              remembered fact—including onboarding items. You can also ask Twe in chat to forget
+              something.
+            </li>
+            <li>
+              <strong>Delete tasks:</strong> edit or delete tasks anytime directly inside the app.
+            </li>
+            <li>
+              <strong>Delete all local data:</strong> clear Twe's app storage in your OS settings
+              or uninstall the app. This permanently removes your local tasks, memories, settings,
+              and anonymous Firebase session on that device.
+            </li>
+            <li>
+              <strong>Temporary audio &amp; AI requests:</strong> temporary voice files are
+              deleted from your device immediately after reading. Our server does not store your
+              audio recordings or chat history in a persistent database after returning the
+              response, aside from any sampled operational logs noted in Section 4. Third-party AI
+              providers retain data according to their own policies.
+            </li>
+            <li>
+              <strong>Privacy &amp; deletion requests:</strong> if you want to request deletion of
+              any server-side logs or legacy records associated with your usage (or exercise rights
+              under GDPR, CCPA/CPRA, or other applicable privacy laws, such as access, correction,
+              or objection), please contact us using the email below.
+            </li>
+          </ul>
+        </section>
+
+        <section id="children">
+          <h2>8. Children's Privacy</h2>
+          <p>
+            Twe is not intended for children under the age of 13 (or the minimum age required by
+            local law). We do not knowingly collect personal information from children. If you
+            believe a child has provided personal information through the app, please contact us so
+            we can promptly address it.
+          </p>
+        </section>
+
+        <section id="international">
+          <h2>9. International Data Transfers</h2>
+          <p>
+            Our backend runs on Cloudflare's global edge network, and our third-party providers
+            (OpenRouter, ElevenLabs, Google Firebase, WeatherAPI.com) may process data in the
+            United States and other countries. By using Twe's online features, you acknowledge
+            that your information may be transferred to and processed in jurisdictions with
+            different data protection laws than your own.
+          </p>
+        </section>
+
+        <section id="changes">
+          <h2>10. Changes to This Policy</h2>
+          <p>
+            We may update this Privacy Policy from time to time as Twe evolves (for example, if
+            we add optional cloud sync, accounts, or new integrations). When we make changes, we
+            will update the "Effective date" at the top of this page.
+          </p>
+        </section>
+
+        <section id="contact">
+          <h2>11. Contact Us</h2>
+          <p>
+            If you have any questions about this Privacy Policy, your data, or how to exercise
+            your privacy rights, please contact:
+          </p>
+          <ul>
+            <li><strong>Developer / Publisher:</strong> Lunarday apps</li>
+            <li><strong>Email:</strong> <a href="mailto:tithipal699@gmail.com">tithipal699@gmail.com</a></li>
+            <li><strong>App:</strong> Twe (<code>com.twe.daily.planner</code>)</li>
+          </ul>
+        </section>
+      </article>
+    </main>
+
+    <footer class="site-footer">
+      <span>&copy; 2026 Lunarday apps &middot; Twe</span>
+      <span><a href="#on-device">Back to top</a></span>
+    </footer>
+  </div>
+</body>
+</html>
